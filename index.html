@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portfolio Ziad Kharbouch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: editorial portfolio — creative work (ads, posts, reels, course videos, slides) then the automation behind it */
+:root{
+  --bg:#FFFFFF; --surface:#F5F6F4; --ink:#15171C; --muted:#5B6068; --line:#D9DCD6; --accent:#0A7553; --accent-soft:#DDEFE7;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:14px; color-scheme:light;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+[data-lang="en"] .fr, :root:not([data-lang="en"]) .en{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.label{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.bar b{font:700 15px var(--display)}
+.bar nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-size:14px;color:var(--muted)}
+.bar nav a:hover{color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--surface)}
+.lang button{all:unset;cursor:pointer;font:500 12px var(--mono);padding:5px 10px;border-radius:99px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.bar nav a{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px);display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,64px);align-items:end}
+.hero h1{font-size:clamp(46px,8.4vw,104px);font-weight:800}
+.hero h1 span{color:var(--accent)}
+.role{font:600 clamp(18px,2vw,22px)/1.3 var(--display);margin-top:18px}
+.intro{color:var(--muted);max-width:56ch;margin-top:14px;font-size:17px}
+.handles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:500}
+.chip:hover{border-color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.side{display:grid;gap:20px}.portrait{width:132px;aspect-ratio:413/531;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
+.fact strong{font:800 clamp(30px,3.6vw,42px)/1 var(--display);font-variant-numeric:tabular-nums}
+.fact span{color:var(--muted);font-size:14px;text-align:right;max-width:22ch}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+
+/* services */
+.section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(30px,4.4vw,52px);font-weight:700}
+.sec-head p{color:var(--muted);max-width:60ch;margin-top:12px}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr;gap:10px}}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.svc{background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.svc h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.svc p{color:var(--muted);font-size:15px}
+@media (max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.services{grid-template-columns:1fr}}
+
+/* case study */
+.case-top{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-bottom:28px}
+.case-top img{width:84px;height:84px;border-radius:18px;object-fit:cover;border:1px solid var(--line);background:#fff}
+.case-top h2{font-size:clamp(34px,5vw,60px);font-weight:800}
+.case-top .label{margin-bottom:6px}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:40px}
+.case-grid > div{min-width:0;border-top:2px solid var(--ink);padding-top:12px}
+.case-grid h3{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.case-grid ul{margin:0;padding-left:18px}
+.case-grid li{margin-bottom:4px}
+@media (max-width:820px){.case-grid{grid-template-columns:1fr}}
+
+.credit{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;font-size:15px;margin-bottom:40px;max-width:780px}
+.credit b{color:var(--accent);font:500 12px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+
+.block{margin-bottom:44px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.block-head h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.block-head p{color:var(--muted);font-size:15px;max-width:58ch}
+
+figure{margin:0;min-width:0}
+figure img,figure video{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;background:var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.g-portrait{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:560px){.g-six{grid-template-columns:1fr 1fr}}
+.g-vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.g-vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g-reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:600px}
+@media (max-width:820px){.g-portrait{grid-template-columns:repeat(2,minmax(0,1fr))}.g-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media (max-width:560px){.g-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:560px){.g-six{grid-template-columns:1fr 1fr}}
+.g-wide{grid-template-columns:1fr}.g-reels{grid-template-columns:repeat(2,minmax(0,1fr))}.g-3{grid-template-columns:1fr 1fr}}
+
+.swipe{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.swipe figure{scroll-snap-align:start}
+.step{font:500 12px var(--mono);color:var(--accent)}
+
+.triptych-tag{display:inline-block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:99px;padding:3px 9px;margin-top:8px;color:var(--ink)}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.flow div::before{counter-increment:s;content:counter(s);font:500 12px var(--mono);color:var(--accent);display:block;margin-bottom:6px}
+.flow b{display:block;font:700 16px var(--display);margin-bottom:4px}
+.flow p{font-size:14px;color:var(--muted)}
+@media (max-width:820px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* cv */
+.cv{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:220px 1fr;gap:24px;padding-block:22px;border-bottom:1px solid var(--line)}
+.job > div{min-width:0}
+.job h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.when{font:500 13px/1.6 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.where{color:var(--muted);margin-top:4px}
+.job ul{margin:12px 0 0;padding-left:18px;max-width:70ch}
+.job li{margin-bottom:4px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px}
+.edu > div{min-width:0;display:grid;gap:6px;align-content:start}
+@media (max-width:820px){.job{grid-template-columns:1fr;gap:6px}.edu{grid-template-columns:1fr}}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.tools > div{min-width:0}
+.tools h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px 8px 8px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;line-height:1.25}
+.tag > span{display:flex;flex-direction:column}
+.logo{width:34px;height:34px;object-fit:contain;flex:none;border-radius:0;background:transparent}
+.logo.wide{width:auto;max-width:110px;height:20px}
+.mono{font:700 13px/1 var(--display);font-style:normal;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none;letter-spacing:-.02em}
+.c1{background:var(--accent-soft);color:var(--accent)}.c2{background:var(--ink);color:var(--bg)}.c3{background:var(--line);color:var(--ink)}.c4{background:var(--accent);color:var(--surface)}
+.tag small{font-weight:400;color:var(--muted);font-size:12.5px}
+@media (max-width:700px){.tools{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end}
+.contact h2{font-size:clamp(36px,6vw,72px);font-weight:800}
+.contact dl{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.contact dl div{display:flex;justify-content:space-between;gap:16px;padding-block:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.contact dt{color:var(--muted);font-size:14px}
+.contact dd{margin:0;font-weight:600;user-select:all;overflow-wrap:anywhere}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+footer{padding-block:28px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media (prefers-reduced-motion:no-preference){.chip,.tag{transition:border-color .15s}}
+@media print{
+  .bar{position:static}.lang{display:none}
+  .section{break-inside:auto}.block,figure,.svc,.flow div{break-inside:avoid}
+  .swipe{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}
+}
+.g-ads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.g-ads{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.g-slides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.g-slides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g-wide3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.g-wide3{grid-template-columns:1fr 1fr}}@media (max-width:520px){.g-wide3{grid-template-columns:1fr}}
+.auto{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;padding-block:24px;border-top:1px solid var(--line)}
+.auto > div{min-width:0}
+.auto h3{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.auto ol{margin:12px 0 0;padding-left:20px;color:var(--ink)}
+.auto li{margin-bottom:6px}
+.auto p{color:var(--muted)}
+.pill{display:inline-block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.blurnote{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media (max-width:820px){.auto{grid-template-columns:1fr}}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.brand{display:flex;flex-direction:column;gap:12px;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;min-width:0}
+.brand:hover{border-color:var(--ink)}
+.brand img{height:52px;width:auto;max-width:100%;object-fit:contain;object-position:left}
+.brand b{font:600 15px var(--body)}
+.brand small{color:var(--accent);font:500 12px var(--mono);overflow-wrap:anywhere}
+@media (max-width:820px){.brands{grid-template-columns:1fr 1fr}}
+
+/* motion */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero > div > *{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero > div > *:nth-child(2){animation-delay:.08s}.hero > div > *:nth-child(3){animation-delay:.16s}.hero > div > *:nth-child(4){animation-delay:.24s}
+  .hero .side{animation:heroIn .9s .2s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span{display:inline-block;animation:dot 1.6s .9s ease-in-out both}
+  @keyframes dot{0%{transform:scale(0)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+  @supports (animation-timeline: view()){
+    .progress{animation:grow linear both;animation-timeline:scroll(root)}
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    .reveal-pop{animation:pop linear both;animation-timeline:view();animation-range:entry 0% cover 18%}
+  }
+  @supports not (animation-timeline: view()){
+    .js-io .reveal,.js-io .reveal-pop{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+    .js-io .reveal.in,.js-io .reveal-pop.in{opacity:1;transform:none}
+  }
+}
+figure img,figure video{transition:transform .35s ease,box-shadow .35s ease}
+@media (hover:hover){figure:hover img,figure:hover video{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}}
+.brand,.svc,.tag{transition:transform .25s ease,border-color .2s}
+@media (hover:hover){.brand:hover,.tag:hover{transform:translateY(-3px)}}
+@media print{.progress{display:none}.reveal,.reveal-pop{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div class="progress" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap">
+    <b>Ziad Kharbouch</b>
+    <nav>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a>
+      <a href="#ccl">CCL</a>
+      <a href="#schoolaris">Schoolaris</a>
+      <a href="#elearning">E-learning</a>
+      <a href="#automatisation"><span class="fr">Automatisation</span><span class="en">Automation</span></a>
+      <a href="#contact">Contact</a>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" id="btn-fr" data-set="fr" aria-pressed="true">FR</button>
+        <button type="button" id="btn-en" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <p class="label">Portfolio · <span class="fr">Création visuelle, e-learning &amp; IA</span><span class="en">Visual design, e-learning &amp; AI</span></p>
+    <h1 style="margin-top:14px">Ziad<br>Kharbouch<span>.</span></h1>
+    <p class="role"><span class="fr">Chef d'équipe technique e-learning · Automatisation &amp; IA</span><span class="en">E-learning technical lead · Automation &amp; AI</span></p>
+    <p class="intro">
+      <span class="fr">Depuis juin 2024 au CCL à Marrakech, je supervise la création des visuels et des capsules vidéo des formations, je produis des cours vidéo et des présentations pédagogiques, et je construis les automatisations n8n et les outils IA qui accélèrent cette production. Depuis mars 2026, je pilote l'équipe technique de Schoolaris, la plateforme e-learning du collège au bac.</span><span class="en">Since June 2024 at CCL in Marrakech, I supervise the visuals and video capsules for the training programmes, produce video courses and teaching presentations, and build the n8n automations and AI tools that speed up that production. Since March 2026, I have led the technical team of Schoolaris, the e-learning platform for middle and high school students.</span>
+    </p>
+  </div>
+  <div class="side">
+  <img class="portrait" src="img/ziad.jpg" alt="Ziad Kharbouch">
+  <div class="facts">
+    <div class="fact"><strong>+28</strong><span class="fr">formations certifiantes mises en visuels</span><span class="en">certified programmes turned into visuals</span></div>
+    <div class="fact"><strong>3</strong><span class="fr">marques de formation : CCL, Schoolaris, Up Skills</span><span class="en">education brands: CCL, Schoolaris, Up Skills</span></div>
+    <div class="fact"><strong>3</strong><span class="fr">automatisations n8n et outils IA en production</span><span class="en">n8n automations and AI tools in production</span></div>
+    <div class="fact"><strong>2+</strong><span class="fr">ans d'expérience en IT et en production digitale</span><span class="en">years in IT and digital production</span></div>
+  </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="fr">Ce que je fais</span><span class="en">What I do</span></p>
+      <h2><span class="fr">Du visuel à la plateforme</span><span class="en">From visual to platform</span></h2>
+    </div>
+    <div class="services">
+      <div class="svc"><h3><span class="fr">Création graphique</span><span class="en">Graphic design</span></h3><p><span class="fr">Publicités, posts, carrousels, brochures et stories pour les formations, sur Canva, Photoshop et Illustrator.</span><span class="en">Ads, posts, carousels, brochures and stories for the programmes, in Canva, Photoshop and Illustrator.</span></p></div>
+      <div class="svc"><h3><span class="fr">Vidéo &amp; e-learning</span><span class="en">Video &amp; e-learning</span></h3><p><span class="fr">Présentations pédagogiques, cours vidéo narrés, reels et vidéos verticales, montés sur Premiere Pro avec voix off IA.</span><span class="en">Teaching presentations, narrated video courses, reels and vertical videos, edited in Premiere Pro with AI voice-over.</span></p></div>
+      <div class="svc"><h3><span class="fr">Automatisation &amp; IA</span><span class="en">Automation &amp; AI</span></h3><p><span class="fr">Workflows n8n, agents IA, chatbots et outils web qui produisent et diffusent les contenus à grande échelle.</span><span class="en">n8n workflows, AI agents, chatbots and web tools that produce and deliver content at scale.</span></p></div>
+      <div class="svc"><h3><span class="fr">Équipe &amp; plateforme</span><span class="en">Team &amp; platform</span></h3><p><span class="fr">Encadrement de l'équipe technique Schoolaris, intégration des cours, support IT et réseau.</span><span class="en">Leading the Schoolaris technical team, course integration, IT and network support.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plateformes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="fr">Plateformes</span><span class="en">Platforms</span></p>
+      <div>
+        <h2><span class="fr">Les plateformes sur lesquelles je travaille</span><span class="en">The platforms I work on</span></h2>
+      </div>
+    </div>
+    <div class="brands">
+<a class="brand" href="https://www.upskills-uk.com/fr" target="_blank" rel="noopener"><img src="img/brand-upskills.png" alt="Up Skills"><span><b>Up Skills</b><br><span style="color:var(--muted);font-size:14px"><span class="fr">Plateforme de formation en ligne</span><span class="en">Online training platform</span></span></span><small>upskills-uk.com ↗</small></a>
+<a class="brand" href="https://elearning.ccl.ma/" target="_blank" rel="noopener"><img src="img/brand-ccl-elearning.png" alt="CCL E-learning"><span><b>CCL E-learning</b><br><span style="color:var(--muted);font-size:14px"><span class="fr">Plateforme e-learning des formations</span><span class="en">E-learning platform for the programmes</span></span></span><small>elearning.ccl.ma ↗</small></a>
+<a class="brand" href="https://ccl.ma/" target="_blank" rel="noopener"><img src="img/brand-ccl.png" alt="CCL"><span><b>CCL</b><br><span style="color:var(--muted);font-size:14px"><span class="fr">Centre des Compétences &amp; Leadership</span><span class="en">Centre des Compétences &amp; Leadership</span></span></span><small>ccl.ma ↗</small></a>
+<a class="brand" href="https://www.schoolaris.com/fr" target="_blank" rel="noopener"><img src="img/brand-schoolaris.png" alt="Schoolaris"><span><b>Schoolaris</b><br><span style="color:var(--muted);font-size:14px"><span class="fr">Soutien scolaire en ligne, du collège au bac</span><span class="en">Online tutoring, middle to high school</span></span></span><small>schoolaris.com ↗</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="parcours">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="fr">Parcours</span><span class="en">Background</span></p>
+      <h2><span class="fr">Mon expérience</span><span class="en">My experience</span></h2>
+    </div>
+    <div class="cv">
+      <div class="job">
+        <p class="when"><span class="fr">Mars 2026 · aujourd'hui</span><span class="en">March 2026 · present</span></p>
+        <div>
+          <h3><span class="fr">Chef d'équipe technique / E-learning · Schoolaris</span><span class="en">Technical lead / E-learning · Schoolaris</span></h3>
+          <p class="where"><span class="fr">CCL – Centre des Compétences &amp; Leadership, Marrakech</span><span class="en">CCL – Centre des Compétences &amp; Leadership, Marrakech</span></p>
+          <ul>
+            <li><span class="fr">Je pilote la partie technique de Schoolaris, plateforme e-learning pour collégiens et lycéens.</span><span class="en">I run the technical side of Schoolaris, an e-learning platform for middle and high school students.</span></li>
+            <li><span class="fr">J'encadre l'équipe technique : répartition et suivi des tâches, intégration des contenus pédagogiques.</span><span class="en">I lead the technical team: task planning and tracking, integration of teaching content.</span></li>
+            <li><span class="fr">Je supervise la conception graphique et le montage des capsules vidéo pédagogiques (Canva, Premiere Pro).</span><span class="en">I supervise the graphic design and editing of the teaching video capsules (Canva, Premiere Pro).</span></li>
+            <li><span class="fr">Projets réalisés : production automatisée de capsules vidéo (n8n) et générateur de cours pédagogiques par IA.</span><span class="en">Projects delivered: automated video-capsule production (n8n) and an AI teaching course generator.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <p class="when"><span class="fr">Juin 2024 · aujourd'hui</span><span class="en">June 2024 · present</span></p>
+        <div>
+          <h3><span class="fr">Concepteur pédagogique, designer &amp; support informatique · CCL</span><span class="en">Instructional designer, designer &amp; IT support · CCL</span></h3>
+          <p class="where"><span class="fr">CCL – Centre des Compétences &amp; Leadership, Marrakech · temps plein</span><span class="en">CCL – Centre des Compétences &amp; Leadership, Marrakech · full time</span></p>
+          <ul>
+            <li><span class="fr">Conception de présentations pédagogiques et de cours vidéo narrés (CCL, Schoolaris, Up Skills).</span><span class="en">Designing teaching presentations and narrated video courses (CCL, Schoolaris, Up Skills).</span></li>
+            <li><span class="fr">Structuration des contenus de cours : plan, scripts, supports visuels.</span><span class="en">Structuring course content: outline, scripts, visual materials.</span></li>
+            <li><span class="fr">Design des affiches publicitaires, posts et vidéos des formations.</span><span class="en">Designing the ad posters, posts and videos for the programmes.</span></li>
+            <li><span class="fr">Support informatique aux collaborateurs : incidents matériels, logiciels et réseau.</span><span class="en">IT support for staff: hardware, software and network incidents.</span></li>
+            <li><span class="fr">Gestion des comptes des plateformes e-learning et classes virtuelles, documentation technique.</span><span class="en">Accounts for the e-learning platforms and virtual classrooms, technical documentation.</span></li>
+            <li><span class="fr">Réseau interne et systèmes de vidéosurveillance.</span><span class="en">Internal network and CCTV systems.</span></li>
+            <li><span class="fr">Chatbot conversationnel IA (n8n) pour le suivi des prospects.</span><span class="en">AI conversational chatbot (n8n) for lead follow-up.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <p class="when"><span class="fr">Mars · mai 2024</span><span class="en">Mar · May 2024</span></p>
+        <div><h3><span class="fr">Technicien informatique</span><span class="en">IT technician</span></h3>
+        <p class="where"><span class="fr">France Communication, Marrakech · Vicidial (centre d'appels / CRM), support, réseau</span><span class="en">France Communication, Marrakech · Vicidial (call centre / CRM), support, network</span></p></div>
+      </div>
+      <div class="job">
+        <p class="when">2023</p>
+        <div><h3><span class="fr">Stages · RADEEMA et ISTA SYBA</span><span class="en">Internships · RADEEMA and ISTA SYBA</span></h3>
+        <p class="where"><span class="fr">Support, inventaire, analyse de vulnérabilités du site web (PFE), câblage et configuration de postes</span><span class="en">Support, inventory, website vulnerability scan (final project), cabling and workstation setup</span></p></div>
+      </div>
+      <div class="job">
+        <p class="when">2022 · 2023</p>
+        <div><h3><span class="fr">Événementiel international</span><span class="en">International events</span></h3>
+        <p class="where"><span class="fr">Assemblées annuelles Banque mondiale / FMI, GITEX Africa 2023, African Caucus 2022 · accueil et organisation</span><span class="en">World Bank / IMF Annual Meetings, GITEX Africa 2023, African Caucus 2022 · welcome and organisation</span></p></div>
+      </div>
+      <div class="edu">
+        <div><p class="label"><span class="fr">Formation</span><span class="en">Education</span></p><p><span class="fr">Technicien spécialisé en infrastructure digitale, option cybersécurité · ISTA NTIC SYBA (2021-2023)</span><span class="en">Specialised technician diploma in digital infrastructure, cybersecurity option · ISTA NTIC SYBA (2021-2023)</span></p></div>
+        <div><p class="label">Certifications</p><p><span class="fr">Cybersécurité et test d'intrusion (OpenClassrooms) · Python (Cisco) · Word et PowerPoint (Microsoft)</span><span class="en">Cybersecurity and penetration testing (OpenClassrooms) · Python (Cisco) · Word and PowerPoint (Microsoft)</span></p></div>
+        <div><p class="label"><span class="fr">Langues</span><span class="en">Languages</span></p><p><span class="fr">Arabe, français, anglais · permis A et B</span><span class="en">Arabic, French, English · driving licence A and B</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ccl">
+  <div class="wrap">
+    <div class="case-top">
+      <img src="img/logo-ccl.png" alt="Logo CCL">
+      <div>
+        <p class="label"><span class="fr">Projet 1 · Formation continue</span><span class="en">Project 1 · Professional training</span></p>
+        <h2>CCL · Centre des Compétences &amp; Leadership</h2>
+      </div>
+    </div>
+    <div class="case-grid">
+      <div><h3><span class="fr">Le contexte</span><span class="en">Context</span></h3><p><span class="fr">CCL propose des formations certifiantes 100 % en ligne pour les professionnels au Maroc et en Afrique : santé, finance, management, BTP, audit.</span><span class="en">CCL offers 100% online certified programmes for professionals in Morocco and Africa: health, finance, management, construction, audit.</span></p></div>
+      <div><h3><span class="fr">Le défi</span><span class="en">Challenge</span></h3><p><span class="fr">Donner à plus de 28 formations une image professionnelle et reconnaissable, avec des visuels prêts pour les réseaux et la publicité.</span><span class="en">Give more than 28 programmes a professional, recognisable image, with visuals ready for social media and ads.</span></p></div>
+      <div><h3><span class="fr">Ce que j'ai fait</span><span class="en">What I did</span></h3><ul>
+        <li><span class="fr">Affiches publicitaires par formation, en plusieurs variantes</span><span class="en">Ad posters for each programme, in several variants</span></li>
+        <li><span class="fr">Système de 3 posts par formation</span><span class="en">A 3-post system per programme</span></li>
+        <li><span class="fr">Vidéos verticales animées (programme et débouchés)</span><span class="en">Animated vertical videos (syllabus and careers)</span></li></ul></div>
+    </div>
+    <div class="credit"><b><span class="fr">Crédits</span><span class="en">Credits</span></b><p><span class="fr">Visuels réalisés par moi et par l'équipe graphique que je supervise.</span><span class="en">Visuals made by me and by the design team I supervise.</span></p></div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Affiches publicitaires des formations</span><span class="en">Programme ad posters</span></h3>
+        <p><span class="fr">Une affiche par formation, déclinée en plusieurs versions pour tester les visuels en publicité : portrait métier, titre fort, accréditations et contact.</span><span class="en">One poster per programme, made in several versions to test visuals in ads: a professional portrait, a strong title, accreditations and contact details.</span></p>
+      </div>
+      <div class="g-ads">
+<figure><img src="img/ad-immuno.jpg" alt="Immunologie" loading="lazy"><figcaption><span class="fr">Immunologie</span><span class="en">Immunology</span></figcaption></figure>
+<figure><img src="img/ad-qualite.jpg" alt="Management de la qualité" loading="lazy"><figcaption><span class="fr">Management de la qualité</span><span class="en">Quality management</span></figcaption></figure>
+<figure><img src="img/ad-cisa.jpg" alt="Audit SI · CISA" loading="lazy"><figcaption><span class="fr">Audit SI · CISA</span><span class="en">IS audit · CISA</span></figcaption></figure>
+<figure><img src="img/ad-cg.jpg" alt="Contrôle de gestion 2.0" loading="lazy"><figcaption><span class="fr">Contrôle de gestion 2.0</span><span class="en">Management control 2.0</span></figcaption></figure>
+<figure><img src="img/ad-banque.jpg" alt="Techniques bancaires" loading="lazy"><figcaption><span class="fr">Techniques bancaires</span><span class="en">Banking techniques</span></figcaption></figure>
+<figure><img src="img/ad-rh.jpg" alt="RH & audit social" loading="lazy"><figcaption><span class="fr">RH & audit social</span><span class="en">HR & social audit</span></figcaption></figure>
+<figure><img src="img/ad-dialogue.jpg" alt="Dialogue et influence" loading="lazy"><figcaption><span class="fr">Dialogue et influence</span><span class="en">Dialogue & influence</span></figcaption></figure>
+<figure><img src="img/ad-qhse.jpg" alt="QHSE" loading="lazy"><figcaption><span class="fr">QHSE</span><span class="en">QHSE</span></figcaption></figure>
+<figure><img src="img/ad-bi.jpg" alt="Excel & Power BI" loading="lazy"><figcaption><span class="fr">Excel & Power BI</span><span class="en">Excel & Power BI</span></figcaption></figure>
+<figure><img src="img/ad-pmp.jpg" alt="Gestion de projet · PMP" loading="lazy"><figcaption><span class="fr">Gestion de projet · PMP</span><span class="en">Project management · PMP</span></figcaption></figure>
+<figure><img src="img/ad-quali.jpg" alt="Analyse qualitative" loading="lazy"><figcaption><span class="fr">Analyse qualitative</span><span class="en">Qualitative analysis</span></figcaption></figure>
+<figure><img src="img/ad-urg1.jpg" alt="Échographie d'urgence" loading="lazy"><figcaption><span class="fr">Échographie d'urgence</span><span class="en">Emergency ultrasound</span></figcaption></figure>
+<figure><img src="img/ad-urg3.jpg" alt="Échographie d'urgence · v2" loading="lazy"><figcaption><span class="fr">Échographie d'urgence · v2</span><span class="en">Emergency ultrasound · v2</span></figcaption></figure>
+<figure><img src="img/ad-gp1.jpg" alt="Gestion de projet" loading="lazy"><figcaption><span class="fr">Gestion de projet</span><span class="en">Project management</span></figcaption></figure>
+<figure><img src="img/ad-erp2.jpg" alt="Maîtrise des ERP" loading="lazy"><figcaption><span class="fr">Maîtrise des ERP</span><span class="en">ERP mastery</span></figcaption></figure>
+<figure><img src="img/ad-mt1.jpg" alt="Médecine du travail" loading="lazy"><figcaption><span class="fr">Médecine du travail</span><span class="en">Occupational medicine</span></figcaption></figure>
+<figure><img src="img/ad-mt3.jpg" alt="Médecine du travail · v2" loading="lazy"><figcaption><span class="fr">Médecine du travail · v2</span><span class="en">Occupational medicine · v2</span></figcaption></figure>
+<figure><img src="img/ad-echo2.jpg" alt="Échographie Doppler" loading="lazy"><figcaption><span class="fr">Échographie Doppler</span><span class="en">Doppler ultrasound</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Un système de 3 posts par formation</span><span class="en">A 3-post system per programme</span></h3>
+        <p><span class="fr">L'annonce, la preuve sociale, puis une version épurée pour la relance. Le même gabarit pour toutes les formations.</span><span class="en">The announcement, the social proof, then a clean version for the reminder. One template for every programme.</span></p>
+      </div>
+      <div class="g-3">
+        <figure><img src="img/ccl-lead1.jpg" alt="1 · Annonce" loading="lazy"><figcaption><span class="fr">1 · Annonce</span><span class="en">1 · Announcement</span></figcaption></figure>
+        <figure><img src="img/ccl-lead2.jpg" alt="2 · Preuve sociale" loading="lazy"><figcaption><span class="fr">2 · Preuve sociale</span><span class="en">2 · Social proof</span></figcaption></figure>
+        <figure><img src="img/ccl-lead3.jpg" alt="3 · Relance" loading="lazy"><figcaption><span class="fr">3 · Relance</span><span class="en">3 · Reminder</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Vidéos verticales pour Reels et Stories</span><span class="en">Vertical videos for Reels and Stories</span></h3>
+        <p><span class="fr">Deux vidéos animées par formation : le programme et les débouchés.</span><span class="en">Two animated videos per programme: the syllabus and the career outcomes.</span></p>
+      </div>
+      <div class="g-vids">
+        <figure><video src="vid/ccl-gyn.mp4" poster="vid/ccl-gyn.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Échographie gynécologique · programme</span><span class="en">Obstetric ultrasound · syllabus</span></figcaption></figure>
+        <figure><video src="vid/ccl-lead.mp4" poster="vid/ccl-lead.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Leadership stratégique · débouchés</span><span class="en">Strategic leadership · careers</span></figcaption></figure>
+        <figure><video src="vid/ccl-doppler.mp4" poster="vid/ccl-doppler.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Échographie Doppler · programme</span><span class="en">Doppler ultrasound · syllabus</span></figcaption></figure>
+        <figure><video src="vid/ccl-ifrs.mp4" poster="vid/ccl-ifrs.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Normes IFRS · programme</span><span class="en">IFRS standards · syllabus</span></figcaption></figure>
+        <figure><video src="vid/ccl-pmp.mp4" poster="vid/ccl-pmp.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Gestion de projet PMP · programme</span><span class="en">PMP project management · syllabus</span></figcaption></figure>
+        <figure><video src="vid/ccl-geo.mp4" poster="vid/ccl-geo.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Géotechnique routière · débouchés</span><span class="en">Road geotechnics · careers</span></figcaption></figure>
+        <figure><video src="vid/ccl-nutri.mp4" poster="vid/ccl-nutri.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Nutrition clinique · programme</span><span class="en">Clinical nutrition · syllabus</span></figcaption></figure>
+        <figure><video src="vid/ccl-logi.mp4" poster="vid/ccl-logi.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Logistique &amp; supply chain · débouchés</span><span class="en">Logistics &amp; supply chain · careers</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schoolaris">
+  <div class="wrap">
+    <div class="case-top">
+      <img src="img/logo-sc.png" alt="Logo Schoolaris">
+      <div>
+        <p class="label"><span class="fr">Projet 2 · Lancement de marque</span><span class="en">Project 2 · Brand launch</span></p>
+        <h2>Schoolaris</h2>
+      </div>
+    </div>
+    <div class="case-grid">
+      <div><h3><span class="fr">Le contexte</span><span class="en">Context</span></h3><p><span class="fr">Plateforme de soutien scolaire en ligne au Maroc, du collège au bac : cours vidéo, exercices corrigés, lives et tuteur IA.</span><span class="en">Online tutoring platform in Morocco, from middle school to the baccalaureate: video lessons, corrected exercises, live classes and an AI tutor.</span></p></div>
+      <div><h3><span class="fr">Mon rôle</span><span class="en">My role</span></h3><p><span class="fr">Chef d'équipe technique : plateforme, intégration des cours, supervision graphique et vidéo.</span><span class="en">Technical lead: platform, course integration, design and video supervision.</span></p></div>
+      <div><h3><span class="fr">Ce que j'ai fait</span><span class="en">What I did</span></h3><ul>
+        <li><span class="fr">Carrousels et visuels de packs</span><span class="en">Carousels and pack visuals</span></li>
+        <li><span class="fr">Posts et stories en français et en darija</span><span class="en">Posts and stories in French and Darija</span></li>
+        <li><span class="fr">Reels</span><span class="en">Reels</span></li></ul></div>
+    </div>
+    <div class="credit"><b><span class="fr">Crédits</span><span class="en">Credits</span></b><p><span class="fr">Visuels réalisés par moi et par l'équipe graphique que je supervise.</span><span class="en">Visuals made by me and by the design team I supervise.</span></p></div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Carrousel de présentation</span><span class="en">Introduction carousel</span></h3>
+        <p><span class="fr">4 slides pour expliquer l'offre : la promesse, les packs, le contenu, l'appel à l'action.</span><span class="en">4 slides that explain the offer: the promise, the packs, what's inside, the call to action.</span></p>
+      </div>
+      <div class="swipe" tabindex="0" aria-label="Carrousel Schoolaris">
+        <figure><img src="img/sc-car1.jpg" alt="1/4 · La promesse" loading="lazy"><figcaption><span class="fr">1/4 · La promesse</span><span class="en">1/4 · The promise</span></figcaption></figure>
+        <figure><img src="img/sc-car2.jpg" alt="2/4 · Les packs" loading="lazy"><figcaption><span class="fr">2/4 · Les packs</span><span class="en">2/4 · The packs</span></figcaption></figure>
+        <figure><img src="img/sc-car3.jpg" alt="3/4 · Le contenu" loading="lazy"><figcaption><span class="fr">3/4 · Le contenu</span><span class="en">3/4 · What's inside</span></figcaption></figure>
+        <figure><img src="img/sc-car4.jpg" alt="4/4 · L'appel à l'action" loading="lazy"><figcaption><span class="fr">4/4 · L'appel à l'action</span><span class="en">4/4 · Call to action</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Posts, stories et reel</span><span class="en">Posts, stories and reel</span></h3>
+        <p><span class="fr">Le même message adapté aux parents et aux élèves, avec une version en darija.</span><span class="en">One message adapted for parents and students, with a Darija version.</span></p>
+      </div>
+      <div class="g-six">
+        <figure><img src="img/sc-formules.jpg" alt="Post · Les deux formules" loading="lazy"><figcaption><span class="fr">Post · Les deux formules</span><span class="en">Post · Two plans</span></figcaption></figure>
+        <figure><img src="img/sc-darija.jpg" alt="Post · Version darija" loading="lazy"><figcaption><span class="fr">Post · Version darija</span><span class="en">Post · Darija version</span></figcaption></figure>
+        <figure><img src="img/sc-live.jpg" alt="Story · Soutien live" loading="lazy"><figcaption><span class="fr">Story · Soutien live</span><span class="en">Story · Live tutoring</span></figcaption></figure>
+        <figure><img src="img/sc-annee.jpg" alt="Story · Rentrée scolaire" loading="lazy"><figcaption><span class="fr">Story · Rentrée scolaire</span><span class="en">Story · Back to school</span></figcaption></figure>
+        <figure><img src="img/sc-site.jpg" alt="Story · La plateforme" loading="lazy"><figcaption><span class="fr">Story · La plateforme</span><span class="en">Story · The platform</span></figcaption></figure>
+        <figure><video src="vid/sc-reel.mp4" poster="vid/sc-reel.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Reel · Résultats des élèves</span><span class="en">Reel · Student results</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="elearning">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="fr">Projet 3 · E-learning</span><span class="en">Project 3 · E-learning</span></p>
+      <div>
+        <h2><span class="fr">Présentations et cours vidéo</span><span class="en">Presentations and video courses</span></h2>
+        <p><span class="fr">Des présentations pédagogiques conçues slide par slide, puis transformées en cours vidéo narrés pour les plateformes de CCL et d'Up Skills.</span><span class="en">Teaching presentations designed slide by slide, then turned into narrated video courses for the CCL and Up Skills platforms.</span></p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Présentation · Gestion des talents</span><span class="en">Presentation · Talent management</span></h3>
+        <p><span class="fr">Un cours complet de 35 slides : charte cohérente, hiérarchie claire, visuels et schémas pour chaque notion.</span><span class="en">A full 35-slide course: consistent design, clear hierarchy, visuals and diagrams for every concept.</span></p>
+      </div>
+      <div class="g-slides">
+<figure><img src="img/slide-1.jpg" alt="Gestion des talents · Couverture" loading="lazy"><figcaption><span class="fr">Couverture</span><span class="en">Cover</span></figcaption></figure>
+<figure><img src="img/slide-2.jpg" alt="Gestion des talents · Plan du cours" loading="lazy"><figcaption><span class="fr">Plan du cours</span><span class="en">Course outline</span></figcaption></figure>
+<figure><img src="img/slide-4.jpg" alt="Gestion des talents · Introduction" loading="lazy"><figcaption><span class="fr">Introduction</span><span class="en">Introduction</span></figcaption></figure>
+<figure><img src="img/slide-7.jpg" alt="Gestion des talents · Gestion des carrières" loading="lazy"><figcaption><span class="fr">Gestion des carrières</span><span class="en">Career management</span></figcaption></figure>
+<figure><img src="img/slide-10.jpg" alt="Gestion des talents · Cartographie des métiers" loading="lazy"><figcaption><span class="fr">Cartographie des métiers</span><span class="en">Job mapping</span></figcaption></figure>
+<figure><img src="img/slide-13.jpg" alt="Gestion des talents · Attirer les talents" loading="lazy"><figcaption><span class="fr">Attirer les talents</span><span class="en">Attracting talent</span></figcaption></figure>
+<figure><img src="img/slide-21.jpg" alt="Gestion des talents · Modèles de carrière" loading="lazy"><figcaption><span class="fr">Modèles de carrière</span><span class="en">Career models</span></figcaption></figure>
+<figure><img src="img/slide-23.jpg" alt="Gestion des talents · Rétention des talents" loading="lazy"><figcaption><span class="fr">Rétention des talents</span><span class="en">Talent retention</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3><span class="fr">Cours vidéo narrés</span><span class="en">Narrated video courses</span></h3>
+        <p><span class="fr">Extraits de 25 secondes. Chaque cours est animé, monté et narré avec une voix off IA.</span><span class="en">25-second excerpts. Each course is animated, edited and narrated with an AI voice-over.</span></p>
+      </div>
+      <div class="g-wide3">
+        <figure><video src="vid/up-talents.mp4" poster="vid/up-talents.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Gestion des talents</span><span class="en">Talent management</span></figcaption></figure>
+        <figure><video src="vid/up-bi.mp4" poster="vid/up-bi.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Panorama des outils BI</span><span class="en">BI tools overview</span></figcaption></figure>
+        <figure><video src="vid/up-ia.mp4" poster="vid/up-ia.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Le rôle de l'IA et du machine learning</span><span class="en">The role of AI and machine learning</span></figcaption></figure>
+        <figure><video src="vid/up-logi.mp4" poster="vid/up-logi.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Les flux logistiques</span><span class="en">Logistics flows</span></figcaption></figure>
+        <figure><video src="vid/up-excel.mp4" poster="vid/up-excel.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Excel · Réaliser un graphique</span><span class="en">Excel · Building a chart</span></figcaption></figure>
+        <figure><video src="vid/up-futur.mp4" poster="vid/up-futur.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Perspectives et défis futurs</span><span class="en">Future outlook and challenges</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="automatisation">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="fr">Projet 4 · Automatisation &amp; IA</span><span class="en">Project 4 · Automation &amp; AI</span></p>
+      <div>
+        <h2><span class="fr">Les outils derrière la production</span><span class="en">The tools behind the production</span></h2>
+        <p><span class="fr">Pour produire plus vite sans perdre en qualité, j'ai construit mes propres outils. Les captures sont floutées par confidentialité.</span><span class="en">To produce faster without losing quality, I built my own tools. Screenshots are blurred for confidentiality.</span></p>
+      </div>
+    </div>
+
+    <div class="auto">
+      <div>
+        <span class="pill">n8n</span>
+        <h3><span class="fr">Production automatisée de capsules vidéo</span><span class="en">Automated video-capsule production</span></h3>
+        <p><span class="fr">Un workflow qui transforme les supports de cours en capsules vidéo narrées.</span><span class="en">A workflow that turns course materials into narrated video capsules.</span></p>
+      </div>
+      <div>
+        <figure><img src="img/auto-capsules.jpg" alt="Workflow n8n flouté" loading="lazy"><figcaption><span class="fr">Le workflow n8n (flouté)</span><span class="en">The n8n workflow (blurred)</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="auto">
+      <div>
+        <span class="pill"><span class="fr">Résultat</span><span class="en">Output</span></span>
+        <h3><span class="fr">Capsules produites par le workflow</span><span class="en">Capsules made by the workflow</span></h3>
+        <p><span class="fr">Deux exemples de capsules générées pour les formations CCL.</span><span class="en">Two example capsules generated for CCL programmes.</span></p>
+      </div>
+      <div class="g-wide">
+        <figure><video src="vid/capsule-budget.mp4" poster="vid/capsule-budget.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Capsule · Contraintes budgétaires</span><span class="en">Capsule · Budget constraints</span></figcaption></figure>
+        <figure><video src="vid/capsule-pilotage.mp4" poster="vid/capsule-pilotage.jpg" controls muted playsinline preload="none"></video><figcaption><span class="fr">Capsule · Pilotage stratégique territorial</span><span class="en">Capsule · Regional strategic management</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="auto">
+      <div>
+        <span class="pill"><span class="fr">Application web + IA</span><span class="en">Web app + AI</span></span>
+        <h3><span class="fr">Générateur de cours pédagogiques</span><span class="en">Teaching course generator</span></h3>
+        <p><span class="fr">Une application web qui aide à produire des contenus pédagogiques avec l'IA.</span><span class="en">A web app that helps produce teaching content with AI.</span></p>
+      </div>
+      <div>
+        <figure><img src="img/auto-generator.jpg" alt="Générateur de cours flouté" loading="lazy"><figcaption><span class="fr">L'interface du générateur (floutée)</span><span class="en">The generator interface (blurred)</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="auto" style="grid-template-columns:1fr">
+      <div>
+        <span class="pill">n8n · <span class="fr">Agent IA</span><span class="en">AI agent</span></span>
+        <h3><span class="fr">Chatbot conversationnel</span><span class="en">Conversational chatbot</span></h3>
+        <p><span class="fr">Un agent IA qui répond aux prospects et assure leur suivi.</span><span class="en">An AI agent that answers leads and follows up with them.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="outils">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="fr">Outils</span><span class="en">Toolkit</span></p>
+      <h2><span class="fr">Ce que j'utilise au quotidien</span><span class="en">What I use every day</span></h2>
+    </div>
+    <div class="tools">
+      <div>
+        <h3><span class="fr">Création visuelle, vidéo &amp; web</span><span class="en">Design, video &amp; web</span></h3>
+        <div class="tags">
+          <span class="tag"><img class="logo" src="img/logo/canva.png" alt="" aria-hidden="true"><span>Canva<small><span class="fr">Visuels, carrousels</span><span class="en">Visuals, carousels</span></small></span></span><span class="tag"><img class="logo" src="img/logo/photoshop.png" alt="" aria-hidden="true"><span>Photoshop<small><span class="fr">Retouche, affiches</span><span class="en">Retouching, posters</span></small></span></span><span class="tag"><img class="logo" src="img/logo/illustrator.png" alt="" aria-hidden="true"><span>Illustrator<small><span class="fr">Logos, vecteurs</span><span class="en">Logos, vectors</span></small></span></span><span class="tag"><img class="logo" src="img/logo/premiere.png" alt="" aria-hidden="true"><span>Premiere Pro<small><span class="fr">Montage vidéo</span><span class="en">Video editing</span></small></span></span><span class="tag"><img class="logo" src="img/logo/wordpress.png" alt="" aria-hidden="true"><span>WordPress<small><span class="fr">Sites web</span><span class="en">Websites</span></small></span></span><span class="tag"><img class="logo" src="img/logo/office-365.png" alt="" aria-hidden="true"><span>Microsoft Office<small><span class="fr">Word, PowerPoint</span><span class="en">Word, PowerPoint</span></small></span></span>
+        </div>
+      </div>
+      <div>
+        <h3><span class="fr">Automatisation &amp; intelligence artificielle</span><span class="en">Automation &amp; artificial intelligence</span></h3>
+        <div class="tags">
+          <span class="tag"><img class="logo" src="img/logo/n8n.png" alt="" aria-hidden="true"><span>n8n<small><span class="fr">Workflows, webhooks, API</span><span class="en">Workflows, webhooks, APIs</span></small></span></span><span class="tag"><img class="logo" src="img/logo/chatgpt.png" alt="" aria-hidden="true"><span>ChatGPT<small><span class="fr">Rédaction, scripts</span><span class="en">Copy, scripts</span></small></span></span><span class="tag"><img class="logo" src="img/logo/claude.png" alt="" aria-hidden="true"><span>Claude<small><span class="fr">Outils web, contenus</span><span class="en">Web tools, content</span></small></span></span><span class="tag"><img class="logo" src="img/logo/gemini.png" alt="" aria-hidden="true"><span>Gemini<small><span class="fr">Recherche, contenus</span><span class="en">Research, content</span></small></span></span><span class="tag"><img class="logo" src="img/logo/elevenlabs.png" alt="" aria-hidden="true"><span>ElevenLabs<small><span class="fr">Voix off IA</span><span class="en">AI voice-over</span></small></span></span><span class="tag"><img class="logo" src="img/logo/genspark-icon.png" alt="" aria-hidden="true"><span>Genspark<small><span class="fr">Recherche, présentations</span><span class="en">Research, slides</span></small></span></span><span class="tag"><img class="logo" src="img/logo/suno.png" alt="" aria-hidden="true"><span>Suno<small><span class="fr">Musique IA</span><span class="en">AI music</span></small></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="label">Contact</p>
+      <h2 style="margin-top:12px"><span class="fr">Travaillons ensemble.</span><span class="en">Let's work together.</span></h2>
+    </div>
+    <dl>
+      <div><dt>Email</dt><dd>ziad.kharbouch98@gmail.com</dd></div>
+      <div><dt><span class="fr">Téléphone</span><span class="en">Phone</span></dt><dd>+212 6 90 71 10 79</dd></div>
+      <div><dt><span class="fr">Ville</span><span class="en">City</span></dt><dd>Marrakech, Maroc</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){
+    root.setAttribute('data-lang',l);
+    root.lang=l;
+    document.getElementById('btn-fr').setAttribute('aria-pressed',l==='fr');
+    document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('pf-lang',l)}catch(e){}
+  }
+  var start='fr';
+  try{var s=localStorage.getItem('pf-lang'); if(s==='en'||s==='fr') start=s}catch(e){}
+  if(location.hash==='#en') start='en'; if(location.hash==='#fr') start='fr';
+  set(start);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+})();
+</script>
+
+<script>
+(function(){
+  var R=['.sec-head','.case-top','.case-grid > div','.credit','.block-head','.job','.edu > div','.auto','.svc','.fact'];
+  var P=['figure','.brand','.tag'];
+  document.querySelectorAll(R.join(',')).forEach(function(e){if(!e.closest('.hero'))e.classList.add('reveal')});
+  document.querySelectorAll(P.join(',')).forEach(function(e){if(!e.closest('.hero'))e.classList.add('reveal-pop')});
+  var css=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(css||still||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('js-io');
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var el=x.target,sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;el.style.transitionDelay=Math.min(sib,6)*60+'ms';el.classList.add('in');io.unobserve(el)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal,.reveal-pop').forEach(function(e){io.observe(e)});
+  var bar=document.querySelector('.progress');
+  function pr(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}
+  addEventListener('scroll',pr,{passive:true});pr();
+})();
+</script>
+
+</body>
+</html>
