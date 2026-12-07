@@ -391,6 +391,9 @@ body,.nav,.tline,.work,.mq{transition:background-color .45s ease,color .45s ease
 :root[data-theme="light"] .ph{box-shadow:0 30px 60px rgba(40,30,20,.28)}
 :root[data-theme="light"] .row::before{background:rgba(255,70,50,.08)}
 :root[data-theme="light"] .rec{box-shadow:0 0 8px rgba(255,70,50,.6)}
+.hv .wm::after{display:none}
+video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -733,9 +736,9 @@ function card(it,lang){
 }
 
 /* protection: no context menu or drag on images and videos, no Ctrl+S */
-document.addEventListener('contextmenu',function(e){ if(e.target.closest&&e.target.closest('img,video,figure,.lb-single,.ph')) e.preventDefault(); });
+document.addEventListener('contextmenu',function(e){ e.preventDefault(); });
 document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG'||e.target.tagName==='VIDEO') e.preventDefault(); });
-document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'||e.key==='u'||e.key==='U')) e.preventDefault(); });
+document.addEventListener('keydown',function(e){ var k=(e.key||'').toLowerCase(), c=e.ctrlKey||e.metaKey; if(k==='f12'||(c&&(k==='s'||k==='u'||k==='p'))||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))) { e.preventDefault(); e.stopPropagation(); } },true);
 document.querySelectorAll('[data-list]').forEach(function(el){
   var l=DATA[el.dataset.list], m=+el.dataset.max||l.length;
   el.innerHTML=l.slice(0,m).map(function(it){ return card(it) }).join('');
