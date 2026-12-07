@@ -307,7 +307,7 @@ button{font:inherit;color:inherit}
 .ct{padding-top:clamp(80px,11vw,150px);padding-bottom:clamp(48px,6vw,80px);position:relative;overflow:hidden}
 .ct .fin{font:400 clamp(110px,26vw,400px)/.8 var(--disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.12);position:absolute;right:-2vw;bottom:-4vw;pointer-events:none;z-index:0}
 .ct .wrap{position:relative;z-index:1}
-.ct .mail{display:inline-block;margin-top:30px;font:400 clamp(30px,6.4vw,110px)/1 var(--disp);text-transform:lowercase;text-decoration:none;position:relative;overflow-wrap:anywhere}
+.ct .mail{display:inline-block;margin-top:30px;font:400 clamp(16px,5.4vw,64px)/1 var(--disp);text-transform:lowercase;text-decoration:none;position:relative;white-space:nowrap;max-width:100%}
 .ct .mail::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:4px;background:var(--rec);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .ct .mail:hover::after{transform:scaleX(1)}
 .ct .cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:52px;border-top:1px solid var(--line);padding-top:20px}
