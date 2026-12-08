@@ -618,8 +618,8 @@ img{-webkit-touch-callout:none}
         <div class="g g4" data-list="carousel"></div>
       </article>
       <article class="panel ps">
-        <div class="phd"><div><span class="k">Clip 05 · Schoolaris</span><h3><span class="fr">Posts, stories et reel</span><span class="en">Posts, stories and reel</span></h3></div><p><span class="fr">Le même message pour les parents et les élèves, avec une version en darija.</span><span class="en">One message for parents and students, with a Darija version.</span></p></div>
-        <div class="g g6" data-list="schoolaris"></div>
+        <div class="phd"><div><span class="k">Clip 05 · Schoolaris</span><h3><span class="fr">Posts et stories</span><span class="en">Posts and stories</span></h3></div><p><span class="fr">Le même message pour les parents et les élèves, avec une version en darija.</span><span class="en">One message for parents and students, with a Darija version.</span></p></div>
+        <div class="g g5" data-list="schoolaris"></div>
       </article>
       <article class="panel p5">
         <div class="phd"><div><span class="k">Clip 06 · Schoolaris</span><h3><span class="fr">Pubs animées</span><span class="en">Animated ads</span></h3></div><p><span class="fr">Cinq vidéos verticales en motion design pour les réseaux : mascotte, quiz, tour de la plateforme, en darija et en français.</span><span class="en">Five vertical motion-design videos for social media: mascot, quiz, platform tour, in Darija and French.</span></p></div>
@@ -744,7 +744,6 @@ var DATA=(function(){
   };
 })();
 DATA.reels=DATA.reels.concat(DATA.finance,DATA.mgmt);
-DATA.schoolaris.push({video:'vid/sc-reel.mp4',img:'vid/sc-reel.jpg',cap:['','Reel · Résultats des élèves','Reel · Student results'],r:'r916'});
 var GAL={
   posters:{cls:'g6',title:['','Affiches des formations CCL · 18','CCL programme posters · 18']},
   reels:{cls:'g4',title:['','Reels et vidéos verticales CCL · 16','CCL reels and vertical videos · 16']},
@@ -1045,7 +1044,7 @@ document.querySelectorAll('[data-list]').forEach(function(el){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var LISTS=[
     ['ccl-gyn','ccl-audit','ccl-fem','ccl-doppler','ccl-cisa','ccl-nutri','ccl-sport','ccl-ifrs'],
-    ['sc-hibou','sc-tour','sc-excuses','sc-defi','sc-mzyana','sc-reel'],
+    ['sc-hibou','sc-tour','sc-excuses','sc-defi','sc-mzyana'],
     ['ccl-lead','ccl-budget','ccl-mental','ccl-pmp','ccl-cia','ccl-geo','ccl-structure','ccl-logi']
   ];
   var HOLD=7000;
