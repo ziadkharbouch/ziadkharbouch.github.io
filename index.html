@@ -393,6 +393,11 @@ body,.nav,.tline,.work,.mq{transition:background-color .45s ease,color .45s ease
 :root[data-theme="light"] .row::before{background:rgba(255,70,50,.08)}
 :root[data-theme="light"] .rec{box-shadow:0 0 8px rgba(255,70,50,.6)}
 .hv .wm::after{display:none}
+.wm{display:none!important}
+#shield{position:fixed;inset:0;z-index:2147483647;display:none;place-items:center;background:#050506;color:#fff;text-align:center;font:500 13px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:24px}
+#shield b{display:block;font:400 clamp(34px,6vw,60px)/1 var(--disp);letter-spacing:.02em;margin-bottom:14px}
+html.shielded #shield{display:grid}
+@media print{body *{visibility:hidden!important}body::after{content:"© Ziad Kharbouch";visibility:visible;position:fixed;inset:0;display:grid;place-items:center;font:700 32px sans-serif}}
 video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img{-webkit-touch-callout:none}
 .snd{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:2.5px;border:1px solid var(--line);background:rgba(27,27,32,.75);transition:background .25s}
@@ -762,6 +767,24 @@ function card(it,lang){
 document.addEventListener('contextmenu',function(e){ e.preventDefault(); });
 document.addEventListener('dragstart',function(e){ if(e.target.tagName==='IMG'||e.target.tagName==='VIDEO') e.preventDefault(); });
 document.addEventListener('keydown',function(e){ var k=(e.key||'').toLowerCase(), c=e.ctrlKey||e.metaKey; if(k==='f12'||(c&&(k==='s'||k==='u'||k==='p'))||(c&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))) { e.preventDefault(); e.stopPropagation(); } },true);
+/* anti-capture: hide the page while a screenshot shortcut is held, on PrintScreen, or when the window loses focus */
+(function(){
+  var root=document.documentElement, sh=document.createElement('div'), paused=[], t=0;
+  sh.id='shield'; sh.setAttribute('aria-hidden','true');
+  sh.innerHTML='<div><b>Ziad Kharbouch</b><span class="fr">Capture d’écran désactivée</span><span class="en">Screenshots are disabled</span></div>';
+  document.body.appendChild(sh);
+  function fs(){ return document.fullscreenElement||document.webkitFullscreenElement||[].some.call(document.querySelectorAll('video'),function(v){ return v.webkitDisplayingFullscreen }) }
+  function on(){ clearTimeout(t); if(fs()||root.classList.contains('shielded')) return; root.classList.add('shielded');
+    paused=[].slice.call(document.querySelectorAll('video')).filter(function(v){ return !v.paused }); paused.forEach(function(v){ v.pause() }); }
+  function off(d){ clearTimeout(t); t=setTimeout(function(){ if(!document.hasFocus()||document.hidden) return; root.classList.remove('shielded'); paused.forEach(function(v){ v.play().catch(function(){}) }); paused=[]; },d||250); }
+  addEventListener('keydown',function(e){ if(e.key==='Meta'||e.key==='OS'||e.key==='PrintScreen'||(e.metaKey&&e.shiftKey)) on(); },true);
+  addEventListener('keyup',function(e){
+    if(e.key==='PrintScreen'){ on(); try{ navigator.clipboard.writeText('© Ziad Kharbouch') }catch(_){} off(1500); }
+    else if(e.key==='Meta'||e.key==='OS') off(1500);
+  },true);
+  addEventListener('blur',on); addEventListener('focus',function(){ off(300) });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) on(); else off(300); });
+})();
 document.querySelectorAll('[data-list]').forEach(function(el){
   var l=DATA[el.dataset.list], m=+el.dataset.max||l.length;
   el.innerHTML=l.slice(0,m).map(function(it){ return card(it) }).join('');
